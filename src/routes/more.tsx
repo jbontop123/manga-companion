@@ -92,7 +92,7 @@ function ToggleRow({
   );
 }
 
-function Switch({ defaultOn, label }: { defaultOn?: boolean; label: string }) {
+function Switch({ defaultOn, label }: { defaultOn?: boolean | undefined; label: string }) {
   return (
     <label className="relative inline-flex cursor-pointer items-center">
       <input type="checkbox" defaultChecked={defaultOn} className="peer sr-only" aria-label={label} />
