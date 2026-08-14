@@ -14,6 +14,7 @@ import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MoreRouteImport } from './routes/more'
 import { Route as UpdatesRouteImport } from './routes/updates'
+import { Route as MangaMangaIdRouteImport } from './routes/manga.$mangaId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const UpdatesRoute = UpdatesRouteImport.update({
   path: '/updates',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MangaMangaIdRoute = MangaMangaIdRouteImport.update({
+  id: '/manga/$mangaId',
+  path: '/manga/$mangaId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
+  '/manga/$mangaId': typeof MangaMangaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
+  '/manga/$mangaId': typeof MangaMangaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
+  '/manga/$mangaId': typeof MangaMangaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/browse' | '/history' | '/more' | '/updates'
+  fullPaths:
+    '/' | '/browse' | '/history' | '/more' | '/updates' | '/manga/$mangaId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/browse' | '/history' | '/more' | '/updates'
-  id: '__root__' | '/' | '/browse' | '/history' | '/more' | '/updates'
+  to: '/' | '/browse' | '/history' | '/more' | '/updates' | '/manga/$mangaId'
+  id:
+    | '__root__'
+    | '/'
+    | '/browse'
+    | '/history'
+    | '/more'
+    | '/updates'
+    | '/manga/$mangaId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   MoreRoute: typeof MoreRoute
   UpdatesRoute: typeof UpdatesRoute
+  MangaMangaIdRoute: typeof MangaMangaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manga/$mangaId': {
+      id: '/manga/$mangaId'
+      path: '/manga/$mangaId'
+      fullPath: '/manga/$mangaId'
+      preLoaderRoute: typeof MangaMangaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   MoreRoute: MoreRoute,
   UpdatesRoute: UpdatesRoute,
+  MangaMangaIdRoute: MangaMangaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
