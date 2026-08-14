@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as MoreRouteImport } from './routes/more'
 import { Route as UpdatesRouteImport } from './routes/updates'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const HistoryRoute = HistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UpdatesRoute = UpdatesRouteImport.update({
   id: '/updates',
   path: '/updates',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
   '/history': typeof HistoryRoute
+  '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
   '/history': typeof HistoryRoute
+  '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
   '/history': typeof HistoryRoute
+  '/more': typeof MoreRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/browse' | '/history' | '/updates'
+  fullPaths: '/' | '/browse' | '/history' | '/more' | '/updates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/browse' | '/history' | '/updates'
-  id: '__root__' | '/' | '/browse' | '/history' | '/updates'
+  to: '/' | '/browse' | '/history' | '/more' | '/updates'
+  id: '__root__' | '/' | '/browse' | '/history' | '/more' | '/updates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BrowseRoute: typeof BrowseRoute
   HistoryRoute: typeof HistoryRoute
+  MoreRoute: typeof MoreRoute
   UpdatesRoute: typeof UpdatesRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/updates': {
       id: '/updates'
       path: '/updates'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BrowseRoute: BrowseRoute,
   HistoryRoute: HistoryRoute,
+  MoreRoute: MoreRoute,
   UpdatesRoute: UpdatesRoute,
 }
 export const routeTree = rootRouteImport
